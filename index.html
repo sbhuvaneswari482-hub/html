@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream to Travel</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #14213d;
+      --muted: #5f6b7a;
+      --accent: #ff7f50;
+      --accent2: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #fff8f0 0%, #eef9ff 100%);
+      line-height: 1.6;
+    }
+    header {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.35)), url('./image/bomma.jpg') center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+    nav {
+      position: absolute;
+      top: 24px;
+      width: min(1120px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+    .hero { max-width: 760px; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 12px; }
+    .hero p { font-size: 1.08rem; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      color: white;
+      background: var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .btn.secondary { background: transparent; border: 2px solid white; }
+    .section { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
+    .cards { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-content { padding: 18px; }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); }
+    .card-link { display: block; color: inherit; text-decoration: none; }
+    .highlights { margin-top: 16px; background: #fff8f2; padding: 14px 16px; border-radius: 14px; }
+    .highlights ul { margin: 8px 0 0 20px; padding: 0; }
+    .detail-card { background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px rgba(15,23,42,0.08); margin-bottom: 24px; }
+    .detail-card img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    .detail-content { padding: 24px; }
+    .india-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 18px; }
+    .india-card { background: #fffaf5; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgba(15,23,42,0.06); }
+    .india-card img { width: 400px; height: 400px; object-fit: cover; display: block; margin: 12px auto; border-radius: 14px; }
+    .india-card .card-body { padding: 0 16px 16px; }
+    .india-card h4 { margin: 0 0 6px; color: var(--text); }
+    .india-card p { margin: 4px 0; color: var(--muted); }
+    .price { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+    .gallery { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
+    .gallery img { height: 140px; width:100%; object-fit:cover; border-radius: 12px; }
+    .form { margin-top: 16px; background: #fff3eb; padding: 16px; border-radius: 16px; }
+    input, button { padding: 10px 12px; border-radius: 10px; border: 1px solid #f2c7ae; font-size: 1rem; }
+    button { background: var(--accent); color: white; border: none; cursor: pointer; }
+    .result { margin-top: 10px; font-weight: 700; }
+    .login-card { max-width: 480px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 28px; box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
+    label { display:block; margin-top:10px; font-weight:600; }
+    .login-card input { width:100%; margin-top:6px; }
+    .login-card button { width:100%; margin-top:14px; }
+    .login-card .google { background: #4285f4; }
+    footer { text-align: center; padding: 24px; color: var(--muted); }
+    @media (max-width: 640px) { nav { flex-direction: column; gap: 10px; } nav a { margin: 0 8px; } }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <nav>
+      <div class="logo">Dream to Travel</div>
+      <div>
+        <a href="#home">Home</a>
+        <a href="#places">Places</a>
+        <a href="#details">Details</a>
+        <a href="#login">Login</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Dream Destination.</h1>
+      <h4>To Travel</h4>
+      <p><b>Travel Open The Heart And Inspires The Soul</b></p></br>
+      <p>Explore beautiful travel blogs, discover top destinations, and plan your next unforgettable trip with clear costs, place details, and easy booking.</p>
+      <div class="btn-row">
+        <a class="btn" href="#places">Explore Places</a>
+        <a class="btn secondary" href="#login">Login to Book</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="places">
+    <h2>Popular Travel Destinations</h2>
+    <div class="cards">
+      <a class="card-link" href="#india-details">
+        <div class="card">
+          <img src="./image/india.jpg" alt="India" />
+          <div class="card-content">
+            <h3>India</h3>
+            <p>Wonderful culture, diverse landscapes, and rich traditions.</p>
+            <p><strong>Best time:</strong> October to March</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#mexico-details">
+        <div class="card">
+          <img src="./image/mexico.jpeg" alt="Mexico" />
+          <div class="card-content">
+            <h3>Mexico</h3>
+            <p>Backpacking adventures, vibrant culture, and stunning coastlines.</p>
+            <p><strong>Best time:</strong> November to April</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#china-details">
+        <div class="card">
+          <img src="./image/china.jpg" alt="China" />
+          <div class="card-content">
+            <h3>China</h3>
+            <p>Historic landmarks, modern architecture, and rich cultural heritage.</p>
+            <p><strong>Best time:</strong> March to May</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#korea-details">
+        <div class="card">
+          <img src="./image/korea.webp" alt="Korea" />
+          <div class="card-content">
+            <h3>Korea</h3>
+            <p>Modern cities, traditional culture, and delicious cuisine.</p>
+            <p><strong>Best time:</strong> April to June</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#indonesia-details">
+        <div class="card">
+          <img src="./image/indo.jpg" alt="Indonesia" />
+          <div class="card-content">
+            <h3>Indonesia</h3>
+            <p>Beautiful islands, rich culture, and tropical paradise.</p>
+            <p><strong>Best time:</strong> April to October</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#uk-details">
+        <div class="card">
+          <img src="./image/uk london.jpg" alt="UK London" />
+          <div class="card-content">
+            <h3>UK, London</h3>
+            <p>Historic landmarks, vibrant culture, and rich traditions.</p>
+            <p><strong>Best time:</strong> May to September</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#france-details">
+        <div class="card">
+          <img src="./image/paris.webp" alt="France Paris" />
+          <div class="card-content">
+            <h3>France, Paris</h3>
+            <p>Iconic landmarks, rich culture, and romantic atmosphere.</p>
+            <p><strong>Best time:</strong> April to June</p>
+          </div>
+        </div>
+      </a>
+      <a class="card-link" href="#brazil-details">
+        <div class="card">
+          <img src="./image/brazil.jpg" alt="Brazil" />
+          <div class="card-content">
+            <h3>Brazil</h3>
+            <p>Vibrant culture, stunning nature, and lively cities.</p>
+            <p><strong>Best time:</strong> June to September</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="details">
+    <h2>Trip Details</h2>
+
+    <div class="detail-card" id="india-details">
+      <img src="./image/india1.jpg" alt="India" />
+      <div class="detail-content">
+        <h3>India Famous Travel Places</h3>
+        <p>Explore four of India’s most loved destinations with rich culture, natural beauty, and unforgettable experiences.</p>
+
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/goa.webp" alt="Goa beach" />
+            <div class="card-body">
+              <h4>Goa</h4>
+              <p>Famous for beautiful beaches, nightlife, and water sports.</p>
+              <p>It is a great holiday spot for families and young travelers.</p>
+              <p><strong>Special time:</strong> November to February</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/jaipur.avif" alt="Jaipur" />
+            <div class="card-body">
+              <h4>Jaipur</h4>
+              <p>Known for royal forts, palaces, and bright bazaars.</p>
+              <p>The pink city gives a true taste of Rajasthan’s heritage.</p>
+              <p><strong>Special time:</strong> October to March</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/kerala.jpg" alt="Kerala" />
+            <div class="card-body">
+              <h4>Kerala</h4>
+              <p>Popular for backwaters, houseboats, and peaceful greenery.</p>
+              <p>It is ideal for relaxing trips and nature lovers.</p>
+              <p><strong>Special time:</strong> June to March</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/varanasi.jpg" alt="Varanasi" />
+            <div class="card-body">
+              <h4>Varanasi</h4>
+              <p>Famous for ghats, temples, and sunrise rituals.</p>
+              <p>It is one of the holiest and most spiritual places in India.</p>
+              <p><strong>Special time:</strong> October to March</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="mexico-details">
+      <img src="./image/mexico1.jpg" alt="Mexico" />
+      <div class="detail-content">
+        <h3>Mexico Famous Places</h3>
+        <p>Enjoy four amazing Mexican destinations with beaches, history, food, and colorful culture.</p>
+
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/cancum.jpg" alt="Cancun" />
+            <div class="card-body">
+              <h4>Cancun</h4>
+              <p>Known for white-sand beaches and clear blue water.</p>
+              <p>It is perfect for relaxing by the sea and enjoying resorts.</p>
+              <p><strong>Special time:</strong> December to April</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/city.jpg" alt="Mexico City" />
+            <div class="card-body">
+              <h4>Mexico City</h4>
+              <p>Famous for museums, food, and rich history.</p>
+              <p>It offers a mix of culture, markets, and lively city life.</p>
+              <p><strong>Special time:</strong> October to March</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/oaxaca.jpg" alt="Oaxaca" />
+            <div class="card-body">
+              <h4>Oaxaca</h4>
+              <p>Popular for traditional culture, crafts, and tasty cuisine.</p>
+              <p>It is a wonderful place to experience local traditions.</p>
+              <p><strong>Special time:</strong> November to April</p>
+            </div>
+          </div>
+
+          <div class="india-card">
+            <img src="./image/PuertoVallarta.jpg" alt="Puerto Vallarta" />
+            <div class="card-body">
+              <h4>Puerto Vallarta</h4>
+              <p>Known for beaches, sunsets, and ocean views.</p>
+              <p>It is ideal for a calm and scenic holiday.</p>
+              <p><strong>Special time:</strong> November to March</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="china-details">
+      <img src="./image/china1.jpg" alt="China" />
+      <div class="detail-content">
+        <h3>China Famous Places</h3>
+        <p>Enjoy four unforgettable Chinese destinations with iconic landmarks and rich heritage.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/beijing.jpg" alt="Beijing" />
+            <div class="card-body">
+              <h4>Beijing</h4>
+              <p>Famous for the Great Wall, palaces, and ancient history.</p>
+              <p>It is a perfect place for cultural and historical exploration.</p>
+              <p><strong>Best time:</strong> March to May</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/shanghai.jpg" alt="Shanghai" />
+            <div class="card-body">
+              <h4>Shanghai</h4>
+              <p>Known for skyline views, gardens, and vibrant nightlife.</p>
+              <p>It is one of the best places to enjoy modern China.</p>
+              <p><strong>Best time:</strong> October to November</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/xian.webp" alt="Xi'an" />
+            <div class="card-body">
+              <h4>Xi'an</h4>
+              <p>Famous for the Terracotta Army and ancient city walls.</p>
+              <p>It is a great stop for history lovers.</p>
+              <p><strong>Best time:</strong> April to June</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/guina.jpg" alt="Guilin" />
+            <div class="card-body">
+              <h4>Guilin</h4>
+              <p>Popular for karst mountains, rivers, and beautiful scenery.</p>
+              <p>It is one of the most scenic places in China.</p>
+              <p><strong>Best time:</strong> April to October</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="korea-details">
+      <img src="./image/korea1.jpg" alt="South Korea" />
+      <div class="detail-content">
+        <h3>Korea Famous Places</h3>
+        <p>Explore four beautiful Korean destinations with modern life, nature, and heritage.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/souel.jpg" alt="Seoul" />
+            <div class="card-body">
+              <h4>Seoul</h4>
+              <p>Known for palaces, shopping streets, and street food.</p>
+              <p>It is great for exploring modern Korean culture.</p>
+              <p><strong>Best time:</strong> April to June</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/jeju.jpg" alt="Jeju" />
+            <div class="card-body">
+              <h4>Jeju</h4>
+              <p>Popular for volcanic landscapes and scenic beaches.</p>
+              <p>It is perfect for nature trips and relaxation.</p>
+              <p><strong>Best time:</strong> May to September</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/busan.jpg" alt="Busan" />
+            <div class="card-body">
+              <h4>Busan</h4>
+              <p>Famous for beaches, seafood, and coastal views.</p>
+              <p>It is a lively city for sea lovers.</p>
+              <p><strong>Best time:</strong> September to November</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/gwangju.jpg" alt="Gyeongju" />
+            <div class="card-body">
+              <h4>Gyeongju</h4>
+              <p>Known for ancient temples and historic landmarks.</p>
+              <p>It is a peaceful place for history lovers.</p>
+              <p><strong>Best time:</strong> April to May</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="indonesia-details">
+      <img src="./image/indonasia1.webp" alt="Indonesia" />
+      <div class="detail-content">
+        <h3>Indonesia Famous Places</h3>
+        <p>Enjoy four tropical destinations with beaches, islands, and beautiful nature.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/bali.jpg" alt="Bali" />
+            <div class="card-body">
+              <h4>Bali</h4>
+              <p>Famous for beaches, temples, and peaceful retreats.</p>
+              <p>It is one of the most loved island destinations in Asia.</p>
+              <p><strong>Best time:</strong> April to October</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/komodo.jpg" alt="Komodo" />
+            <div class="card-body">
+              <h4>Komodo</h4>
+              <p>Known for dragons, clear waters, and island hopping.</p>
+              <p>It is perfect for diving and adventure trips.</p>
+              <p><strong>Best time:</strong> April to September</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/lombok.jpg" alt="Lombok" />
+            <div class="card-body">
+              <h4>Lombok</h4>
+              <p>Popular for quiet beaches and scenic island views.</p>
+              <p>It is ideal for a calm and less crowded holiday.</p>
+              <p><strong>Best time:</strong> May to October</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/raja ampat.webp" alt="Raja Ampat" />
+            <div class="card-body">
+              <h4>Raja Ampat</h4>
+              <p>Famous for coral reefs and amazing underwater beauty.</p>
+              <p>It is a dream destination for snorkeling lovers.</p>
+              <p><strong>Best time:</strong> October to April</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="uk-details">
+      <img src="./image/london.webp" alt="London" />
+      <div class="detail-content">
+        <h3>UK Famous Places</h3>
+        <p>Discover four iconic British destinations with royal history, architecture, and scenic beauty.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/great london.avif" alt="London" />
+            <div class="card-body">
+              <h4>London</h4>
+              <p>Famous for Big Ben, museums, and iconic landmarks.</p>
+              <p>It is a perfect place for history, shopping, and culture.</p>
+              <p><strong>Best time:</strong> May to September</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/edinburgh.jpg" alt="Edinburgh" />
+            <div class="card-body">
+              <h4>Edinburgh</h4>
+              <p>Known for castles, old streets, and scenic views.</p>
+              <p>It is one of the most beautiful cities in Scotland.</p>
+              <p><strong>Best time:</strong> June to August</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/ox ford.webp" alt="Oxford" />
+            <div class="card-body">
+              <h4>Oxford</h4>
+              <p>Famous for its historic university and peaceful streets.</p>
+              <p>It is ideal for book lovers and history lovers.</p>
+              <p><strong>Best time:</strong> April to June</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/manchester.jpg" alt="Manchester" />
+            <div class="card-body">
+              <h4>Manchester</h4>
+              <p>Known for music, football, and lively city energy.</p>
+              <p>It is a vibrant city with modern culture and history.</p>
+              <p><strong>Best time:</strong> May to September</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="france-details">
+      <img src="./image/france.jpg" alt="Paris" />
+      <div class="detail-content">
+        <h3>France Famous Places</h3>
+        <p>Enjoy four beautiful French destinations with romance, culture, and scenic charm.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/paris1.avif" alt="Paris" />
+            <div class="card-body">
+              <h4>Paris</h4>
+              <p>Known for Eiffel Tower, cafes, and art museums.</p>
+              <p>It is one of the most romantic cities in the world.</p>
+              <p><strong>Best time:</strong> April to June</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/lyon.jpg" alt="Lyon" />
+            <div class="card-body">
+              <h4>Lyon</h4>
+              <p>Famous for food, riverside views, and old streets.</p>
+              <p>It is perfect for a relaxed cultural trip.</p>
+              <p><strong>Best time:</strong> May to September</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/nice.webp" alt="Nice" />
+            <div class="card-body">
+              <h4>Nice</h4>
+              <p>Popular for beaches, cliffs, and Mediterranean views.</p>
+              <p>It is ideal for sunshine and coastal relaxation.</p>
+              <p><strong>Best time:</strong> May to October</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/provence.jpg" alt="Provence" />
+            <div class="card-body">
+              <h4>Provence</h4>
+              <p>Known for lavender fields, villages, and peaceful scenery.</p>
+              <p>It is a beautiful choice for slow travel.</p>
+              <p><strong>Best time:</strong> June to September</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card" id="brazil-details">
+      <img src="./image/brazil1.jpg" alt="Brazil" />
+      <div class="detail-content">
+        <h3>Brazil Famous Places</h3>
+        <p>Enjoy four vibrant Brazilian destinations with beaches, culture, and natural beauty.</p>
+        <div class="india-grid">
+          <div class="india-card">
+            <img src="./image/rio.jpg" alt="Rio de Janeiro" />
+            <div class="card-body">
+              <h4>Rio de Janeiro</h4>
+              <p>Famous for beaches, mountains, and carnival energy.</p>
+              <p>It is a lively city full of music and scenic views.</p>
+              <p><strong>Best time:</strong> June to September</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/salvador.jpg" alt="Salvador" />
+            <div class="card-body">
+              <h4>Salvador</h4>
+              <p>Known for music, historic streets, and colorful culture.</p>
+              <p>It offers a rich mix of heritage and seaside charm.</p>
+              <p><strong>Best time:</strong> August to November</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/florianoplis.jpg" alt="Florianopolis" />
+            <div class="card-body">
+              <h4>Florianópolis</h4>
+              <p>Popular for beaches, surfing, and island views.</p>
+              <p>It is ideal for a fun coastal holiday.</p>
+              <p><strong>Best time:</strong> December to March</p>
+            </div>
+          </div>
+          <div class="india-card">
+            <img src="./image/manaus.jpg" alt="Manaus" />
+            <div class="card-body">
+              <h4>Manaus</h4>
+              <p>Known for rainforest trips and Amazon adventures.</p>
+              <p>It is a great place for nature and wildlife lovers.</p>
+              <p><strong>Best time:</strong> June to October</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="login">
+    <div class="login-card">
+      <h2>Login to Book Your Trip</h2>
+      <p>Use your email or continue with Google to reserve your package.</p>
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" />
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" />
+      <button>Login</button>
+      <button class="google">Login with Google</button>
+      <p style="text-align:center; margin-top:12px;"><a href="#home" style="color:var(--accent); font-weight:700; text-decoration:none;">Move to Home</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Dream to Travel • Beautiful blogs, fair prices, and memorable journeys.</p>
+  </footer>
+
+  <script>
+    function calc(price, inputId, resultId) {
+      const count = parseInt(document.getElementById(inputId).value || '1', 10);
+      const total = price * count;
+      document.getElementById(resultId).textContent = 'Total: ₹' + total.toLocaleString();
+    }
+  </script>
+</body>
+</html>
